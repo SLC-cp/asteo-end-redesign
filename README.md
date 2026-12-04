@@ -6,7 +6,10 @@
 
 ## 見方
 
-`index.html` をブラウザで開くと、各カンプへのリンク一覧が表示されます。
+https://slc-cp.github.io/asteo-end-redesign/ を開くと、上部のボタンで PC（1440px）・タブレット（768px）・SP（390px）を切り替えて、1ページ通しで確認できます。画面に入りきらない幅は自動で縮小表示します。
+端末を指定したURL：`#pc`・`#tablet`・`#sp`（例：https://slc-cp.github.io/asteo-end-redesign/#sp ）。何も指定しない場合は、開いた端末の幅に合わせて選ばれます。
+
+デザインツール用に分割したファイルは `list.html`（分割版の一覧）から開けます。
 
 | 版 | 基準幅 | ファイル |
 |---|---|---|
@@ -19,7 +22,9 @@
 ## フォルダ構成
 
 ```
-index.html   カンプ一覧（入口）
+index.html   切替ビューアー（入口）
+list.html    分割版の一覧
+full/        端末ごとの1ページ通し版（pc・tablet・sp）
 comps/       ブラウザで開ける閲覧用HTML（画像は ../img/ を参照）
 img/         カンプで使用している画像（リニューアル版から取得）
 source/      デザインツール（Claude Design キャンバス）用の元ファイル（.dc.html・canvas.json）

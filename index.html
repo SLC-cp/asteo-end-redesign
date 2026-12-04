@@ -4,47 +4,63 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>根管治療ページ リデザインカンプ一覧｜神戸三宮アステオ歯科</title>
+<title>根管治療ページ リデザインカンプ｜神戸三宮アステオ歯科</title>
 <style>
-body{margin:0;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#1b2a3d;background:#f4f6f9;line-height:1.8}
-main{max-width:880px;margin:0 auto;padding:48px 24px 64px}
-h1{font-size:24px;color:#071b3a;margin:0 0 8px}
-p.lead{margin:0 0 32px;color:#55637a}
-h2{font-size:18px;color:#1f4e8c;border-bottom:1px solid #c3ccd8;padding-bottom:6px;margin:32px 0 12px}
-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-a{display:block;background:#fff;padding:14px 18px;color:#071b3a;text-decoration:none;box-shadow:0 2px 8px rgba(7,27,58,.06)}
-a:hover{background:#eef5fd}
-small{color:#55637a;margin-left:8px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;background:#dfe4ec;color:#1b2a3d;display:flex;flex-direction:column}
+.bar{flex:none;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;background:#071b3a;color:#fff}
+.bar h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.04em;margin-right:auto}
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:6px}
+.tabs button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border-radius:4px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:#fff;color:#071b3a;font-weight:700}
+.bar .sub{font-size:12px;color:#c3d0e2}
+.bar a{color:#e3c98a;font-size:13px}
+.stage{flex:1 1 auto;min-height:0;display:flex;justify-content:center;padding:16px;overflow:hidden}
+.frame{position:relative;background:#fff;box-shadow:0 10px 40px rgba(7,27,58,.25);overflow:hidden;flex:none}
+.frame.dev{border-radius:18px;outline:10px solid #1b2a3d}
+iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+@media (max-width:600px){.bar h1{font-size:13px;width:100%}.stage{padding:0}.frame.dev{border-radius:0;outline:0}}
 </style>
 </head>
 <body>
-<main>
+<header class="bar">
 <h1>根管治療ページ リデザインカンプ</h1>
-<p class="lead">対象ページ：/end/（神戸三宮アステオ歯科）。本文はリニューアル版（asteo-end-renewal）を正としています。各カンプは指定の幅で確認してください。</p>
-
-<h2>PC版（1440px）</h2>
-<ul>
-<li><a href="comps/pc-1.html">① ヘッダー〜3つの盾<small>pc-1.html</small></a></li>
-<li><a href="comps/pc-2.html">② 再発の理由〜治療の流れ<small>pc-2.html</small></a></li>
-<li><a href="comps/pc-3.html">③ 症例〜フッター<small>pc-3.html</small></a></li>
-</ul>
-
-<h2>タブレット版（768px）</h2>
-<ul>
-<li><a href="comps/tablet-1.html">① ヘッダー〜3つの盾<small>tablet-1.html</small></a></li>
-<li><a href="comps/tablet-2.html">② 再発の理由〜保険と自費<small>tablet-2.html</small></a></li>
-<li><a href="comps/tablet-3.html">③ 治療の流れ〜ドクター紹介<small>tablet-3.html</small></a></li>
-<li><a href="comps/tablet-4.html">④ 費用〜フッター<small>tablet-4.html</small></a></li>
-</ul>
-
-<h2>SP版（390px）</h2>
-<ul>
-<li><a href="comps/sp-1.html">① ヘッダー〜他院で抜歯と言われた方へ<small>sp-1.html</small></a></li>
-<li><a href="comps/sp-2.html">② 3つの盾〜再発の理由<small>sp-2.html</small></a></li>
-<li><a href="comps/sp-3.html">③ 再発を防ぐ〜治療の流れ<small>sp-3.html</small></a></li>
-<li><a href="comps/sp-4.html">④ 症例〜費用<small>sp-4.html</small></a></li>
-<li><a href="comps/sp-5.html">⑤ よくあるご質問〜フッター<small>sp-5.html</small></a></li>
-</ul>
-</main>
+<div class="tabs" role="group" aria-label="表示する端末">
+<button type="button" data-d="pc">PC 1440</button>
+<button type="button" data-d="tablet">タブレット 768</button>
+<button type="button" data-d="sp">SP 390</button>
+</div>
+<span class="sub" id="scale"></span>
+<a href="list.html">分割版の一覧</a>
+</header>
+<div class="stage" id="stage"><div class="frame" id="frame"><iframe id="view" title="カンプ"></iframe></div></div>
+<script>
+// 端末ごとの実寸幅で表示し、画面に入りきらないときは縮小する（中のスクロールはカンプ側で行う）
+const W = { pc: 1440, tablet: 768, sp: 390 };
+const stage = document.getElementById('stage'), frame = document.getElementById('frame'), view = document.getElementById('view');
+let cur = '';
+function fit() {
+  const w = W[cur], pad = innerWidth <= 600 ? 0 : 32;
+  const availW = stage.clientWidth - pad, availH = stage.clientHeight - pad;
+  const s = Math.min(1, availW / w);
+  const h = cur === 'pc' ? availH / s : Math.min(availH / s, cur === 'sp' ? 844 : 1024);
+  view.style.width = w + 'px'; view.style.height = h + 'px'; view.style.transform = 'scale(' + s + ')';
+  frame.style.width = w * s + 'px'; frame.style.height = h * s + 'px';
+  frame.classList.toggle('dev', cur !== 'pc');
+  document.getElementById('scale').textContent = s < 1 ? Math.round(s * 100) + '%表示' : '実寸表示';
+}
+function show(d) {
+  if (!W[d]) d = 'pc';
+  if (d !== cur) { cur = d; view.src = 'full/' + d + '.html'; }
+  document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === d));
+  if (location.hash.slice(1) !== d) history.replaceState(null, '', '#' + d);
+  fit();
+}
+document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => show(b.dataset.d)));
+addEventListener('resize', fit);
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+show(location.hash.slice(1) || (innerWidth < 600 ? 'sp' : innerWidth < 1100 ? 'tablet' : 'pc'));
+</script>
 </body>
 </html>
