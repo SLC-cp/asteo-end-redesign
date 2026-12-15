@@ -46,5 +46,9 @@ small{color:#55637a;margin-left:8px}
 <li><a href="comps/sp-5.html">⑤ よくあるご質問〜フッター<small>sp-5.html</small></a></li>
 </ul>
 </main>
+<script>
+// 毎回最新のカンプを開く（ブラウザの10分キャッシュを避ける）
+document.querySelectorAll('a[href^="comps/"]').forEach((a) => { a.href += '?t=' + Date.now(); });
+</script>
 </body>
 </html>

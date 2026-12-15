@@ -52,7 +52,7 @@ function fit() {
 }
 function show(d) {
   if (!W[d]) d = 'pc';
-  if (d !== cur) { cur = d; view.src = 'full/' + d + '.html'; }
+  if (d !== cur) { cur = d; view.src = 'full/' + d + '.html?t=' + Date.now(); /* 毎回最新を取りに行く（ブラウザの10分キャッシュを避ける） */ }
   document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.d === d));
   if (location.hash.slice(1) !== d) history.replaceState(null, '', '#' + d);
   fit();
